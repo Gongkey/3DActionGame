@@ -104,11 +104,14 @@ namespace NeonArcade
             target.anchoredPosition = new Vector2(0,315);
             Button(help,"Back",font,new Vector2(0,-330),new Vector2(200,66),ArcadeMenu.ButtonBlue,()=>help.gameObject.SetActive(false));
             help.gameObject.SetActive(false);
-            var title = ArcadeMenu.Label(picker,"Title","Choice the game",font,105,Vector2.zero,new Vector2(1000,120));
+            var title = ArcadeMenu.Label(picker,"Title","3DActionGame",font,76,Vector2.zero,new Vector2(860,82));
             title.rectTransform.anchorMin = title.rectTransform.anchorMax = new Vector2(.5f,1);
-            title.rectTransform.anchoredPosition = new Vector2(0,-62);
+            title.rectTransform.anchoredPosition = new Vector2(0,-44);
             title.fontStyle = FontStyles.Bold;
             title.color = Color.yellow;
+            var subtitle = ArcadeMenu.Label(picker,"Subtitle","Choice the game",font,34,Vector2.zero,new Vector2(620,42));
+            subtitle.rectTransform.anchorMin = subtitle.rectTransform.anchorMax = new Vector2(.5f,1);
+            subtitle.rectTransform.anchoredPosition = new Vector2(0,-106);
             var selection=ArcadeMenu.Rect("Game Selection Area",picker);
             ArcadeMenu.Stretch(selection);
             selection.offsetMin=new Vector2(24,24);
