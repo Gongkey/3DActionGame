@@ -109,7 +109,7 @@ namespace NeonArcade
             dialog.gameObject.AddComponent<Image>().color = new Color(.034f, .065f, .12f, 1);
             ArcadeMenu.Label(dialog, "Question", "Game paused", font,
                 34, new Vector2(0, 147), new Vector2(610, 96));
-            ControlSettings.Gear(prompt,font,false,true,game.SetMusicVolume,dialog);
+            ControlSettings.Gear(prompt,font,false,game.SetMusicVolume,dialog);
             
             pausedLevel = ArcadeMenu.Label(dialog,"Difficulty","",font,40,new Vector2(0,47),new Vector2(500,65));
             ConfirmationButton("RePlay", 0, new Color(.42f,.17f,.56f), Replay);

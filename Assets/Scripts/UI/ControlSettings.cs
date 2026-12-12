@@ -25,7 +25,7 @@ namespace NeonArcade
         ScrollRect scroll;
         TMP_FontAsset font;
         System.Action<float> music;
-        bool destroyBlocks,chooseGame,pushRunning;
+        bool pushRunning = true;
         int listening=-1,listenFrame;
         static void Icon(RectTransform parent,string resource,float x,float side)
         {
@@ -34,13 +34,13 @@ namespace NeonArcade
             var icon=rect.gameObject.AddComponent<RawImage>();
             icon.texture=Resources.Load<Texture2D>(resource);icon.raycastTarget=false;
         }
-        internal static void Gear(RectTransform parent,TMP_FontAsset font,bool main,bool destroyBlocks,System.Action<float> music, RectTransform dialog=null,bool runner=false)
+        internal static void Gear(RectTransform parent,TMP_FontAsset font,bool main,System.Action<float> music, RectTransform dialog=null)
         {
             var button=GameMenuOptions.Button(dialog!=null?dialog:parent,"Settings",font,Vector2.zero,new Vector2(72,72),ArcadeMenu.ButtonBlue,()=>{
                 var panel=ArcadeMenu.Backdrop("Control Settings",parent,1);
                 var settings=panel.gameObject.AddComponent<ControlSettings>();
-                settings.pushRunning=runner;settings.font=font;settings.music=music;settings.chooseGame=main;
-                opened=settings;settings.Build(destroyBlocks);
+                settings.font=font;settings.music=music;
+                opened=settings;settings.Build();
             });
             button.GetComponentInChildren<TMP_Text>().enabled=false;
             var r=(RectTransform)button.transform;
@@ -79,11 +79,10 @@ namespace NeonArcade
         void OnDisable()=>InputSystem.onEvent-=OnInput;
         CanvasGroup interaction;
         GameMenuOptions.Draft draft;
-        void Build(bool game)
+        void Build()
         {
             draft=new GameMenuOptions.Draft();
             interaction=gameObject.AddComponent<CanvasGroup>();
-            destroyBlocks=game;
             var root=(RectTransform)transform;
             ArcadeMenu.Label(root,"Title","Settings",font,52,new Vector2(0,330),new Vector2(850,78));
             var viewport=ArcadeMenu.Rect("Options",root);
@@ -136,9 +135,8 @@ namespace NeonArcade
         void Save()
         {
             int split=(int)PlayAction.RunForward;
-            int start=chooseGame || destroyBlocks?0:split;
-            int end=chooseGame || pushRunning?draft.bindings.Length:split;
-            for(int i=start;i<end;i++){
+            int end=draft.bindings.Length;
+            for(int i=0;i<end;i++){
                 int j=FindConflict(i,i+1,i<split?split:end);
                 if(j<0)continue;
                 ShowConflict(i,j);
@@ -147,6 +145,14 @@ namespace NeonArcade
             draft.Save();
             music?.Invoke(GameMenuOptions.MusicVolume);
             Close();
+        }
+        void AddGameTab(string title, bool runner, float x, float y)
+        {
+            Color color = pushRunning == runner ? ArcadeMenu.ButtonBlue : new Color(.15f,.22f,.3f);
+            GameMenuOptions.Button(list,title,font,new Vector2(x,y),new Vector2(286,58),color,()=>{
+                pushRunning=runner;
+                Populate();
+            });
         }
         void Populate()
         {
@@ -158,13 +164,9 @@ namespace NeonArcade
             float height=519+(end-start)*82-(pushRunning?84:0);
             list.sizeDelta=new Vector2(0,height);
             float y=height*.5f-55;
-            if(chooseGame)
-            {
-                foreach(bool d in new[]{true,false})
-                    GameMenuOptions.Button(list,d?"DestroyBlocks":"PushRunning",font,new Vector2(d?-160:160,y),new Vector2(286,58),d==destroyBlocks?ArcadeMenu.ButtonBlue:new Color(.15f,.22f,.3f),()=>{destroyBlocks=d;pushRunning=!d;Populate();});
-            }
-            else ArcadeMenu.Label(list,"Game",pushRunning?"PushRunning":"DestroyBlocks",font,36,new Vector2(0,y),new Vector2(900,60));
-            if(destroyBlocks)GameMenuOptions.MoveDistanceControl(list,font,y-85,draft);
+            AddGameTab("PushRunning", true, -160, y);
+            AddGameTab("DestroyBlocks", false, 160, y);
+            if(!pushRunning)GameMenuOptions.MoveDistanceControl(list,font,y-85,draft);
             if(pushRunning)y+=84;
             GameMenuOptions.VolumeControl(list,font,y-169,draft,false);
             GameMenuOptions.VolumeControl(list,font,y-253,draft,true);

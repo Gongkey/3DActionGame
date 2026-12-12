@@ -204,7 +204,7 @@ namespace NeonArcade
             var quitRect = (RectTransform)quit.transform;
             quitRect.anchorMin = quitRect.anchorMax = Vector2.one;
             quitRect.anchoredPosition = new Vector2(-225,-65);
-            ControlSettings.Gear(picker,font,true,true,null);
+            ControlSettings.Gear(picker,font,true,null);
             return help.gameObject;
         }
     }

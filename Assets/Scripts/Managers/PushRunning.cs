@@ -697,14 +697,14 @@ namespace NeonArcade
             actionLabel=roundStart.GetComponentInChildren<TMP_Text>();actionLabel.color=new Color(.06f,.08f,.12f);
             roundStart.interactable=false;startAppearance=roundStart.gameObject.AddComponent<CanvasGroup>();startAppearance.alpha=.32f;
             GameMenuOptions.Button(panel,"Back",font,new Vector2(0,-192),new Vector2(220,72),ArcadeMenu.ButtonBlue,LeaveRunner);
-            ControlSettings.Gear(panel,font,false,false,SetMusicVolume,runner:true);
+            ControlSettings.Gear(panel,font,false,SetMusicVolume);
             resultGear=panel.Find("Settings").gameObject;resultGear.SetActive(false);
             var shade=ArcadeMenu.Backdrop("Pause Menu",root,.86f);pauseMenu=shade.gameObject;
             var dialog=ArcadeMenu.Rect("Dialog",shade);dialog.sizeDelta=new Vector2(820,430);
             dialog.gameObject.AddComponent<Image>().color=new Color(.034f,.065f,.12f,1);
             ArcadeMenu.Label(dialog,"Question","Game paused",font,34,new Vector2(0,147),new Vector2(610,96));
             pausedLevel=ArcadeMenu.Label(dialog,"Difficulty","",font,40,new Vector2(0,47),new Vector2(500,65));
-            ControlSettings.Gear(shade,font,false,false,SetMusicVolume,dialog,runner:true);
+            ControlSettings.Gear(shade,font,false,SetMusicVolume,dialog);
             DestroyBlocksMenu.AddPauseButton(dialog,font,"RePlay",0,new Color(.42f,.17f,.56f),ReplayRunner);
             DestroyBlocksMenu.AddPauseButton(dialog,font,"Exit",230,new Color(.65f,.09f,.13f),LeaveRunner);
             DestroyBlocksMenu.AddPauseButton(dialog,font,"Resume",-230,ArcadeMenu.ButtonBlue,()=>SetPlaying(true));
