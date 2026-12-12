@@ -1,0 +1,36 @@
+# Unity-generated directories
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/UserSettings/
+/MemoryCaptures/
+/Recordings/
+
+# Local backups, previews, and recovery scenes
+/Backups/
+/AudioPreviews/
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+
+# IDE and operating system files
+/.vs/
+/.idea/
+/.vscode/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.suo
+*.log
+.DS_Store
+Thumbs.db
+~$*
+
+# Background music kept locally, outside the public repository
+/Assets/Resources/Audio/GameplayMusic.ogg
+/Assets/Resources/Audio/GameplayMusic.ogg.meta
+/Assets/Resources/Audio/shootingStar.mp3
+/Assets/Resources/Audio/shootingStar.mp3.meta
