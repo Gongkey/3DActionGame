@@ -8,6 +8,15 @@ namespace NeonArcade
 {
     public sealed class MainMenu : MonoBehaviour
     {
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        static void StartFullscreen()
+        {
+            var display = Screen.mainWindowDisplayInfo;
+            Screen.SetResolution(display.width, display.height, FullScreenMode.FullScreenWindow);
+        }
+#endif
+
         void Awake()
         {
             Time.timeScale=1;
